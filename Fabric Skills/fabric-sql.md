@@ -59,6 +59,22 @@ for the specific features, functions, syntax, or operations you plan to use.
    covers the item definitively (architectural constraint, not a feature that could change),
    the search can be skipped for that item.
 
+### Research depth — scale to task complexity
+
+Not every task needs the same research effort. Match the depth to what the task involves:
+
+| Task complexity | Research approach | Example |
+|---|---|---|
+| **Simple** — uses only basic, well-known constructs (SELECT, INSERT, CREATE TABLE with standard types) | Check reference file for hard boundaries; search only if the reference file flags a trap | "Write a SELECT with JOINs and WHERE" |
+| **Moderate** — uses environment-specific features (stored procedures, specific system views, Delta operations) | 1–2 focused searches on the specific features being used | "Create a stored procedure that queries metadata" |
+| **Complex** — uses multiple advanced features, crosses concern boundaries (security, pipeline context, cross-workspace) | 2–4 focused searches covering each distinct feature area | "Build an RLS-enabled procedure with dynamic SQL that runs in a pipeline" |
+
+**Rules:**
+- Never search for things you are not going to use in the generated code
+- Combine related questions into a single search when possible
+- If the reference file's hard boundary already answers the question, skip the search
+- If a search result is inconclusive, do one more targeted search before falling back to "unverified — flag to user"
+
 ### What to verify
 
 - SQL syntax and statement support (DDL, DML, DCL)
@@ -98,7 +114,18 @@ If the task requires something that is not supported in the target environment:
 4. **Never silently substitute** — do not replace an unsupported feature with a workaround
    without telling the user what you changed and why.
 
-## Step 5: Verify before delivering
+## Step 5: Determine output format
+
+Before delivering, ask the user how they want the output:
+
+- **In chat** — code block directly in the conversation, good for quick review and iteration
+- **As a `.sql` file** — written to disk, good for saving, versioning, or running directly
+
+**If the user has not specified a preference, ask once.** Remember their choice for the
+rest of the session — do not ask again unless the task type changes significantly
+(e.g., switching from a quick query to a multi-script deployment).
+
+## Step 6: Verify before delivering
 
 Before presenting the final code, run through this checklist:
 
@@ -111,6 +138,18 @@ Before presenting the final code, run through this checklist:
 - [ ] The code is executable as-is, not a generic template
 - [ ] Any limitations have been explained with alternatives
 - [ ] Documentation sources have been cited for non-obvious decisions
+
+## Response structure
+
+Structure every response in this order:
+
+1. **Environment confirmation** — one line stating which Fabric environment the code targets
+2. **Code** — the SQL or PySpark code (in chat or as a file, per user preference)
+3. **Limitations and alternatives** — any unsupported features encountered, what was used instead, and why
+4. **Sources** — links to Microsoft Learn pages that informed the decisions
+
+Keep it clean — no filler, no generic disclaimers. Only mention limitations that are
+relevant to the specific code generated, not a dump of everything Fabric doesn't support.
 
 ## Reference files
 
