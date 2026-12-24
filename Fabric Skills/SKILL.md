@@ -1,14 +1,17 @@
 ---
 name: fabric-sql
 description: >
-  Ensures all SQL and PySpark code generated for Microsoft Fabric follows the correct syntax,
-  supported features, limitations, and best practices of the targeted Fabric environment.
-  Covers Fabric Warehouse, Lakehouse SQL endpoint, Spark SQL, PySpark DataFrames, and Fabric SQL Database.
-trigger: >
-  Activate when the user's task involves writing, generating, modifying, debugging, or optimizing
-  any SQL query, T-SQL script, Spark SQL query, or PySpark code targeting Microsoft Fabric.
-  Also activate when the user mentions Fabric Warehouse, Lakehouse, Fabric SQL Database,
-  or Fabric notebooks in the context of data operations.
+  Use this skill whenever the user mentions Microsoft Fabric, Fabric Warehouse, Fabric Lakehouse,
+  Fabric SQL Database, Fabric notebooks, Spark SQL in Fabric, PySpark in Fabric, or OneLake —
+  even if they don't explicitly say "Fabric" but describe a task involving warehouse tables,
+  lakehouse Delta tables, SQL analytics endpoints, or Fabric notebook operations. This skill
+  ensures all SQL and PySpark code follows the correct syntax, supported features, limitations,
+  and best practices of the specific Fabric environment. Always use this skill when writing,
+  generating, modifying, debugging, or optimizing any SQL query, T-SQL script, stored procedure,
+  view, Spark SQL query, or PySpark DataFrame code that will run in any Microsoft Fabric workload.
+  Also use it when the user asks about Fabric-specific metadata, DMVs, system views, or
+  capabilities — the skill enforces a research-first workflow that verifies every feature
+  against current Microsoft documentation before generating code.
 ---
 
 # Microsoft Fabric SQL Development Skill
