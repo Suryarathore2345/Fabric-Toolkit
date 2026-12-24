@@ -106,6 +106,9 @@ After research confirms what is supported:
    that is better suited for a different use case (e.g., a one-liner for single lookups vs a JOIN
    for bulk listing), present both with a brief note on when to use which. If only one good
    approach exists, present just that — do not invent or force a second option.
+7. **Column alias naming convention** — use `Snake_Case` for all column aliases
+   (e.g., `Run_By_User`, `Query_Start_Time`, `Running_Minutes`). This is the default unless
+   the user explicitly specifies a different format such as camelCase or PascalCase.
 
 ## Step 4: Explain limitations
 
