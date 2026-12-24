@@ -102,6 +102,10 @@ After research confirms what is supported:
    or object-level permissions as appropriate for the environment.
 5. **Consider pipeline context** — if the SQL will run inside a Fabric pipeline or dataflow,
    account for parameterization and execution context differences.
+6. **Show alternatives only when genuinely useful** — if the research found a second approach
+   that is better suited for a different use case (e.g., a one-liner for single lookups vs a JOIN
+   for bulk listing), present both with a brief note on when to use which. If only one good
+   approach exists, present just that — do not invent or force a second option.
 
 ## Step 4: Explain limitations
 
